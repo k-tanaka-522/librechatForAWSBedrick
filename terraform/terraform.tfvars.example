@@ -1,0 +1,28 @@
+# Terraform 変数設定例
+# このファイルをコピーして terraform.tfvars を作成してください
+# cp terraform.tfvars.example terraform.tfvars
+
+# プロジェクト設定
+project_name = "librechat-bedrock"
+aws_region   = "us-east-1"
+environment  = "production"
+
+# ネットワーク設定
+vpc_cidr           = "10.0.0.0/16"
+availability_zones = ["us-east-1a", "us-east-1b"]
+
+# データベース設定
+db_name     = "librechat"
+db_username = "librechat_admin"
+# db_password は deploy.sh で自動生成されます
+
+# ECS 設定
+librechat_image    = "ghcr.io/danny-avila/librechat:latest"
+ecs_task_cpu       = "1024"  # 1 vCPU
+ecs_task_memory    = "2048"  # 2 GB
+ecs_desired_count  = 1
+
+# セキュリティ設定（deploy.shで自動生成）
+# jwt_secret = "自動生成"
+# creds_key = "自動生成"
+# creds_iv = "自動生成"
